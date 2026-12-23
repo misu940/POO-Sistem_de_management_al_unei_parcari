@@ -20,7 +20,6 @@ import java.util.Map;
 import java.util.Queue;
 
 public class GestiuneClientiRezervari {
-    // Cheia este numărul de înmatriculare (normalizat cu majuscule) pentru verificare rapidă O(1)
     private Map<String, Abonament> abonamente;
     private Queue<Rezervare> coadaRezervari;
     private List<Client> clienti;
@@ -126,8 +125,6 @@ public class GestiuneClientiRezervari {
         if (rezervare.getTipLocDorit() == null) {
             throw new DateInvalideException("Tipul de loc dorit trebuie specificat.");
         }
-
-        // Previne introducerea aceluiași vehicul de două ori în coadă
         for (Rezervare r : coadaRezervari) {
             if (r.getNumarInmatriculare().equalsIgnoreCase(rezervare.getNumarInmatriculare())) {
                 throw new DateInvalideException("Exista deja o rezervare in asteptare pentru " + rezervare.getNumarInmatriculare() + ".");
@@ -145,7 +142,7 @@ public class GestiuneClientiRezervari {
         while (iterator.hasNext()) {
             Rezervare r = iterator.next();
             if (r.getTipLocDorit() == tipLocEliberat) {
-                iterator.remove(); // ștergere sigură din coadă în timpul iterării
+                iterator.remove();
                 return r;
             }
         }
