@@ -42,7 +42,7 @@ public class Abonament implements Platibil, Exportabil {
                 "Numar inmatriculare: " + numarInmatriculare + "\n" +
                 "Tarif lunar: " + tarifLunar + " RON\n" +
                 "Status: " + (activ ? "ACTIV" : "INACTIV") + "\n" +
-                "Plata: " + (platit ? "ACHITAT" : "NEACHITAT") + "\n" ;
+                "Plata: " + (platit ? "ACHITAT" : "NEACHITAT") + "\n";
     }
 
     // --- Getters & Setters ---
